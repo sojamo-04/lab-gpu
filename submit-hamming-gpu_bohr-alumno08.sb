@@ -1,0 +1,13 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH -J hamming_gpu
+#SBATCH -o hamming-gpu_%j.out
+#SBATCH --cpus-per-task=1
+
+module load anaconda/2025.06
+
+# Variables por línea de comandos (si no se pasan, usa 1000 y 10000 por defecto)
+N=${1:-1000}
+LENGTH=${2:-10000}
+
+ipython hamming-gpu-alumno08.ipynb $N $LENGTH
