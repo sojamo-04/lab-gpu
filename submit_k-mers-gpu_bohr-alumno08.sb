@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno08/lab-gpu
+#SBATCH -J k-mers
+#SBATCH -o k-mers-gpu_%j.out
+#SBATCH --ntasks=1
+
+module load anaconda/2025.06
+
+ipython k-mers-gpu-alumno08.ipynb ${1:-300} ${2:-1000}
